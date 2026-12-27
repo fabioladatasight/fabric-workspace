@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RetailSales_IncrementalRefresh_Starter"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8baea028-f917-941b-4920-be086f860543"
+  }
+}

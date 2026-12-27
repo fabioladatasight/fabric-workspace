@@ -1,0 +1,92 @@
+table FactSales
+	lineageTag: 57377899-6db0-4cb2-9a12-54463ccc75e2
+
+	refreshPolicy
+		policyType: basic
+		rollingWindowGranularity: year
+		rollingWindowPeriods: 5
+		incrementalGranularity: day
+		incrementalPeriods: 30
+		pollingExpression = let MaxOrderDate = List.Max(FactSales[OrderDate]), accountForNull = if MaxOrderDate = null then #datetime(1901, 01, 01, 00, 00, 00) else MaxOrderDate in accountForNull
+		sourceExpression =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\fabio\Desktop\DP-600\6.- Real time Intelligence - Semantic model\incremental\FactSales.csv"), [Delimiter = ",", Columns = 6, Encoding = 1252, QuoteStyle = QuoteStyle.None]),
+			    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"TransactionID", Int64.Type}, {"OrderDate", type datetime}, {"ProductID", Int64.Type}, {"ProductCategory", type text}, {"CustomerID", type text}, {"Amount", type number}}),
+			  #"Filas filtradas" = Table.SelectRows(#"Changed Type", each [OrderDate] >= RangeStart and [OrderDate] < RangeEnd)
+			in
+			    #"Filas filtradas"
+
+	measure 'Total Revenue' =
+			
+			SUM('FactSales'[Amount])
+		lineageTag: c9632dc0-ee95-4ab5-9a50-c745db66ef22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TransactionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 44e6b550-16bc-4eeb-a7b4-b2ea7f312e3c
+		summarizeBy: count
+		sourceColumn: TransactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 84558682-2d40-479a-9c60-44e3ac936cf5
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6adc8226-8d07-4036-957f-75f009bc05c0
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategory
+		dataType: string
+		lineageTag: f65c71a4-ff35-40d0-832f-2093bcfddabf
+		summarizeBy: none
+		sourceColumn: ProductCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: 6499f931-c4a8-4cc8-9aaa-74262d884b4a
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: 7248d6a8-a8b1-430a-9146-e899a87e24d2
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fabio\Desktop\DP-600\6.- Real time Intelligence - Semantic model\incremental\FactSales.csv"), [Delimiter = ",", Columns = 6, Encoding = 1252, QuoteStyle = QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"TransactionID", Int64.Type}, {"OrderDate", type datetime}, {"ProductID", Int64.Type}, {"ProductCategory", type text}, {"CustomerID", type text}, {"Amount", type number}}),
+				  #"Filas filtradas" = Table.SelectRows(#"Changed Type", each [OrderDate] >= RangeStart and [OrderDate] < RangeEnd)
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_ResultType = Table
+

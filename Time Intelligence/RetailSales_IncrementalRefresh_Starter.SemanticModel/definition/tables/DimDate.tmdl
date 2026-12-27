@@ -1,0 +1,74 @@
+table DimDate
+	lineageTag: b5f5b633-ce65-4c4f-a124-5e5951f955ea
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 14adad32-ed55-456d-af31-5ef4a2018821
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 3c422e7f-72ab-4ce9-8aad-805d2de39e40
+			defaultHierarchy: LocalDateTable_bda99521-7d97-49be-aee1-b2c606a6f330.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b14a402c-c021-4a57-9ec0-83166742389a
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 14ff7e4b-f982-4877-bcf7-87d863de40d5
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 99c9f099-cb5a-4a7b-b1dc-dde84317e04f
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 92caa21f-4197-484d-8720-c2002bd7fb1a
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 84e209f5-f1ba-447b-8843-add6ac10cfb0
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fabio\Desktop\DP-600\6.- Real time Intelligence - Semantic model\incremental\DimDate.csv"), [Delimiter = ",", Columns = 6, Encoding = 1252, QuoteStyle = QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"Day", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

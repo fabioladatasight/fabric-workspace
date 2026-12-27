@@ -1,0 +1,52 @@
+table DimCustomer
+	lineageTag: 2614c518-8492-4a78-a406-b681e6525783
+
+	column CustomerID
+		dataType: string
+		lineageTag: 51150220-d78d-4ef0-ab52-35f89da6fa98
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: aac9aa3c-1adf-4cde-bc65-07e56ff0bb01
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: ebdea055-7a13-4950-b2a4-ec0c66cacf0a
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 7cc900c3-f3a7-4c83-b9c6-d7baafe8cf24
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\fabio\Desktop\DP-600\6.- Real time Intelligence - Semantic model\incremental\_6cffbebc51f24678b679917abdbe7024_DimCustomer.txt"), [Delimiter = ",", Columns = 4, Encoding = 1252, QuoteStyle = QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", type text}, {"CustomerName", type text}, {"City", type text}, {"State", type text}})
+				in
+				    #"Changed Type1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

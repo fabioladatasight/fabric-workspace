@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RetailSales_IncrementalRefresh_Starter"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0dae3e74-d00f-a3c9-499b-b8ed41039c2e"
+  }
+}

@@ -1,0 +1,17 @@
+relationship 3c422e7f-72ab-4ce9-8aad-805d2de39e40
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_bda99521-7d97-49be-aee1-b2c606a6f330.Date
+
+relationship AutoDetected_dcbe50c7-335b-428e-876e-d91565b01a36
+	fromColumn: FactSales.ProductID
+	toColumn: DimProduct.ProductID
+
+relationship AutoDetected_c47c63ce-26c2-4b97-9be0-51eca32913f9
+	fromColumn: FactSales.CustomerID
+	toColumn: DimCustomer.CustomerID
+
+relationship fc35b983-0913-f112-90aa-25215ff7ed32
+	fromColumn: FactSales.OrderDate
+	toColumn: DimDate.Date
+
